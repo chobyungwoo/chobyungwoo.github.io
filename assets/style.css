@@ -110,8 +110,10 @@ main>.prose:last-child{padding-bottom:var(--gap)}
 @media(min-width:48rem){
  .split{grid-template-columns:1.3fr 1fr}
  .works{grid-template-columns:1.6fr 1fr;align-items:end}
- .works li:nth-child(n+3){grid-column:auto}
- .works li:nth-child(even) .frame{aspect-ratio:4/5}
+ /* 개수가 홀수면 가장 최근 것을 한 줄 가득 보여줍니다 */
+ .works li:first-child:nth-last-child(odd){grid-column:1/-1}
+ .works li:first-child:nth-last-child(odd) .frame{aspect-ratio:auto;height:min(62vw,85svh)}
+ .works li:nth-last-child(odd):not(:first-child) .frame{aspect-ratio:4/5}
  .foot{grid-template-columns:1fr 1.3fr}.foot .links{grid-column:1/-1}
 }
 /* 낮은 가로 화면(휴대폰을 눕혔을 때) */
