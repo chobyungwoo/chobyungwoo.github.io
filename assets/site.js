@@ -30,6 +30,7 @@
 
   /* 댓글: 낮과 밤에 맞는 색으로 불러옵니다 */
   var theme = function () { return root.dataset.sky === 'night' ? 'github-dark' : 'github-light'; };
+  var talkReady = false;
   var box = $('.talk-box');
   if (box) {
     var u = document.createElement('script');
@@ -40,13 +41,7 @@
     u.setAttribute('issue-term', 'url');
     u.setAttribute('theme', theme());
     box.appendChild(u);
-    /* 댓글창은 늦게 열리므로, 준비됐다는 신호를 받으면 지금 하늘에 다시 맞춥니다 */
-    var shown = u.getAttribute('theme');
-    addEventListener('message', function (e) {
-      if (e.origin !== 'https://utteranc.es' || shown === theme()) return;
-      shown = theme();
-      e.source.postMessage({ type: 'set-theme', theme: shown }, e.origin);
-    });
+    addEventListener('message', function (e) { if (e.origin === 'https://utteranc.es') talkReady = true; });
   }
 
   /* 낮하늘과 밤하늘 */
@@ -58,7 +53,9 @@
     label();
     stars();
     var f = $('.utterances-frame');
-    if (f) f.contentWindow.postMessage({ type: 'set-theme', theme: theme() }, 'https://utteranc.es');
+    /* 이미 열린 댓글창은 쓰던 글을 지키며 색만 바꾸고, 아직이면 맞는 색으로 열리게 합니다 */
+    if (f && talkReady) f.contentWindow.postMessage({ type: 'set-theme', theme: theme() }, 'https://utteranc.es');
+    else if (f) f.src = f.src.replace(/([?&]theme=)[^&]*/, '$1' + theme());
   }
   if (sw) {
     sw.hidden = false;
