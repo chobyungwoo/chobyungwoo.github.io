@@ -1,0 +1,7 @@
+---
+layout: default
+---
+{% assign list = site.posts | where: "section", page.section %}
+<div class="head"><h1>{{ page.title }}</h1><p>{{ page.lead }}</p></div>
+{% if list.size > 0 %}<ul class="entries">{% for p in list %}{% include entry.html post=p %}{% endfor %}</ul>
+{% else %}<p class="empty">아직 올린 글이 없습니다. <a href="/">첫 화면에서 다른 글 보기</a></p>{% endif %}

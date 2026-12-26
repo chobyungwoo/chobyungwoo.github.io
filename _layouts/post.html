@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <header class="head"><h1>{{ page.title | escape }}</h1><p>{% include date.html date=page.date %}</p></header>
+  <div class="prose">{{ content }}</div>
+</article>
+{% assign list = site.posts | where: "section", page.section %}
+{% assign newer = nil %}{% assign older = nil %}{% assign hit = false %}
+{% for p in list %}{% if hit %}{% assign older = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign hit = true %}{% else %}{% assign newer = p %}{% endif %}{% endfor %}
+<nav class="turn" aria-label="다른 글">
+  {% if older %}<a href="{{ older.url }}"><span>이전 글</span>{{ older.title | escape }}</a>{% endif %}
+  {% if newer %}<a class="next" href="{{ newer.url }}"><span>다음 글</span>{{ newer.title | escape }}</a>{% endif %}
+</nav>
+{% include comments.html title="댓글" %}

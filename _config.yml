@@ -1,32 +1,32 @@
 title: "Beautiful Universe"
-description: "This is CBW's blog"
-url: https://chobyungwoo.github.io/
-
+description: "일기와 토이 프로젝트를 기록하는 CBW의 블로그"
+url: "https://chobyungwoo.github.io"
+repository: chobyungwoo/chobyungwoo.github.io
+timezone: Asia/Seoul
+lang: ko
 theme: null
 
-# debug:
-#   compress: true
-#   dist: false
-#   shortcodes: true
-
-readme_index:
-  with_frontmatter: true
-
 plugins:
-  - jemoji
-  - jekyll-avatar
-  - jekyll-mentions
+  - jekyll-feed
+  - jekyll-sitemap
 
-exclude:
-  - Makefile
-  - CNAME
-  - LICENSE
-  - update.sh
-  - Gemfile
-  - Gemfile.lock
-  - requirements.txt
-  - node_modules
-  - package.json
-  - package-lock.json
-  - webpack.config.js
-  - jekyll-rtd-theme.gemspec
+# 글이 하나라도 있는 메뉴만 화면에 나타납니다.
+sections:
+  - { key: computer, name: "컴퓨터", url: /40computer/ }
+  - { key: diary, name: "일기", url: /30diary/ }
+  - { key: guitar, name: "기타", url: /50guitar/ }
+  - { key: family, name: "가족", url: /02family/ }
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "_posts/computer", type: posts }
+    values: { section: computer, permalink: "/40computer/:year-:month-:day-:slug.html" }
+  - scope: { path: "_posts/diary", type: posts }
+    values: { section: diary, permalink: "/30diary/:year-:month-:day-:slug.html" }
+  - scope: { path: "_posts/guitar", type: posts }
+    values: { section: guitar, permalink: "/50guitar/:year-:month-:day-:slug.html" }
+  - scope: { path: "_posts/family", type: posts }
+    values: { section: family, permalink: "/02family/:year-:month-:day-:slug.html" }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

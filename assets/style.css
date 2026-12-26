@@ -1,0 +1,83 @@
+/* 색은 옥상 카페의 파란 음료와 바닥에 깔린 노란 시럽에서 가져왔습니다. */
+:root{--ink:#0c2b45;--soft:#4b6579;--drink:#006da8;--sky:#dcebf5;--syrup:#f6bd16;--paper:#fff;--gut:clamp(1.15rem,4vw,3.5rem);--show:"Do Hyeon","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto;background:var(--sky)}
+a{color:var(--drink);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--syrup);outline-offset:3px}
+h1,h2,h3{font-family:var(--show);font-weight:400;line-height:1.15;margin:0}
+time{font-variant-numeric:tabular-nums}
+ul{padding:0;margin:0;list-style:none}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:2}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding:.6rem var(--gut)}
+.top a{color:inherit;text-decoration:none;display:inline-block;padding:.55rem 0}
+.brand{font-family:var(--show);font-size:1.2rem}
+.top nav{display:flex;gap:1.35rem}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--syrup);text-decoration-thickness:.25em}
+main>section{margin-bottom:clamp(4rem,9vw,7.5rem)}
+main>section>h2{font-size:clamp(1.9rem,5vw,3rem);padding:0 var(--gut);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(3.4rem,13.2vw,13rem);line-height:.88;letter-spacing:-.025em;padding:1.2rem var(--gut) 0;color:var(--drink)}
+.hero>p{padding:0 var(--gut);margin:1rem 0 1.6rem;font-size:clamp(1.05rem,2vw,1.35rem)}
+.shot{display:block;color:var(--ink);text-decoration:none}
+.shot img{width:100%;aspect-ratio:4/3;max-height:88svh;object-fit:cover;object-position:50% 60%}
+.cap{display:flex;flex-wrap:wrap;gap:0 1rem;padding:.8rem var(--gut)}
+.cap time,.entry time,.works span,.head p{color:var(--soft)}
+strong{font-weight:600}
+.shot:hover strong,.entry a:hover strong,.works a:hover strong{text-decoration:underline;text-decoration-color:var(--syrup);text-decoration-thickness:.2em;text-underline-offset:.2em}
+.works{display:grid;gap:2.5rem 0}
+.works a,.entry a{color:inherit;text-decoration:none;display:block}
+.works img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 35%}
+.works img[src$=".png"],.entry.has-photo img[src$=".png"]{object-position:top}
+.works strong,.works span{display:block;padding:0 var(--gut)}
+.works strong{font:400 1.6rem/1.25 var(--show);padding-top:1rem}
+.entry{padding:0 var(--gut)}
+.entry a{padding:1.15rem 0;border-top:1px solid #c5d6e2}
+.entry.has-photo{padding:0;margin:1rem 0 2rem}
+.entry.has-photo a{border:0;padding:0}
+.entry.has-photo img{width:100%;aspect-ratio:4/3;max-height:85svh;object-fit:cover}
+.entry.has-photo .words{padding:1rem var(--gut) 0}
+.words{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:baseline}
+.words strong{font:400 1.4rem/1.3 var(--show)}
+.words time{font-size:.95rem}
+.sum{grid-column:1/-1;max-width:44em}
+.more{padding:0 var(--gut);margin:1.2rem 0 0}
+.head,.empty{padding:clamp(1.5rem,5vw,4rem) var(--gut) 2rem}
+.head h1{font-size:clamp(2.5rem,8vw,5.5rem);color:var(--drink);line-height:1.02}
+.head p{margin:.8rem 0 0}
+.empty{padding-top:0}
+.prose{padding:0 var(--gut)}
+.prose>*{max-width:40rem}
+.prose>*+*{margin-top:1.3em}
+.prose h2{font-size:1.8rem;margin-top:2em}
+.prose p{margin-bottom:0}
+.prose p:has(>img){max-width:none;margin-inline:calc(var(--gut)*-1)}
+.prose p>img{width:100%;max-height:92svh;object-fit:contain;background:var(--sky);margin-top:.75rem}
+.prose p>img+br{display:none}
+.prose pre{background:var(--sky);padding:1rem 1.2rem;overflow-x:auto;font-size:.9rem;line-height:1.65}
+.prose .language-note{font-family:inherit}
+.prose pre:has(.language-note),.language-note pre{white-space:pre-wrap;font:inherit}
+.prose blockquote{margin-inline:0;padding:1.2rem;background:var(--sky)}
+.prose blockquote p{margin:0}
+.prose ul{padding-left:1.2em;list-style:disc}
+.prose dt{font-weight:600;margin-top:.8rem}.prose dd{margin:0}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:clamp(3rem,7vw,5rem) var(--gut) 0}
+.turn a{color:var(--ink);font:400 1.25rem/1.35 var(--show);text-decoration:none}
+.turn a:hover{text-decoration:underline}
+.turn .next{grid-column:2;text-align:right}
+.turn span{display:block;font:400 .95rem/1.6 "IBM Plex Sans KR",sans-serif;color:var(--soft)}
+.talk{padding:clamp(3rem,7vw,5rem) var(--gut)}
+main>.talk>h2{padding:0;margin:0;font-size:1.6rem}
+main>.talk{margin-bottom:0}
+main>.prose:last-child,main>.entries:last-child{padding-bottom:clamp(3rem,7vw,5rem)}
+.utterances{margin-inline:0!important}
+.syrup{background:var(--syrup);padding:2.2rem var(--gut) 3rem}
+.syrup p{margin:0;font-family:var(--show);font-size:1.4rem}
+.syrup .links{display:flex;flex-wrap:wrap;gap:0 1.3rem;font:inherit;margin-top:.4rem}
+.syrup a{color:var(--ink);padding:.45rem 0}
+@media(min-width:48rem){
+ .hero h1{font-size:min(12.2vw,13rem);white-space:nowrap}
+ .works{grid-template-columns:1fr 1fr;gap:0}
+ .works img{aspect-ratio:4/5}
+ .entry.has-photo a{display:block}
+}

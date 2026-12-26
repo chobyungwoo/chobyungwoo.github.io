@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign desc = page.summary | default: page.lead %}{% unless desc %}{% if page.layout == "post" %}{% assign desc = page.content | markdownify | strip_html | normalize_whitespace | truncate: 120 %}{% else %}{% assign desc = site.description %}{% endif %}{% endunless %}
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.photo | default: '/assets/photos/sinchon-bunsik.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="/assets/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" href="/assets/images/favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon-300x300.jpg">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
+  <nav aria-label="메뉴">
+    <a href="/01aboutme/"{% if page.url == "/01aboutme/" %} aria-current="page"{% endif %}>소개</a>
+    {%- for s in site.sections %}{% assign n = site.posts | where: "section", s.key | size %}{% if n > 0 %}
+    <a href="{{ s.url }}"{% if page.section == s.key %} aria-current="page"{% endif %}>{{ s.name }}</a>
+    {%- endif %}{% endfor %}
+  </nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="syrup">
+  <p>Cho Byungwoo</p>
+  <p class="links"><a href="https://www.instagram.com/byungwoo.cho/">Instagram</a> <a href="https://youtube.com/chobyungwoo">YouTube</a> <a href="https://www.facebook.com/chobyungwoo.cbw">Facebook</a> <a href="https://github.com/chobyungwoo">GitHub</a> <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% assign shots = site.posts | where: "section", "diary" | where_exp: "p", "p.photo" %}
+{% assign hero = shots | first %}
+<section class="hero">
+  <h1>Beautiful Universe</h1>
+  <p>조그만 것을 만들고, 하루를 적습니다.</p>
+  {% if hero %}<a class="shot" href="{{ hero.url }}"><img src="{{ hero.photo }}" alt="{{ hero.photo_alt | escape }}" fetchpriority="high"><span class="cap"><strong>{{ hero.title | escape }}</strong> {% include date.html date=hero.date %}</span></a>{% endif %}
+</section>
+<section>
+  <h2>만든 것</h2>
+  <ul class="works">
+  {% assign works = site.posts | where: "project", true %}{% for p in works %}
+    <li><a href="{{ p.url }}"><img src="{{ p.photo }}" alt="{{ p.photo_alt | escape }}" loading="lazy"><strong>{{ p.title | escape }}</strong><span>{{ p.summary }}</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2>일기</h2>
+  <ul class="entries">{% assign n = 0 %}{% assign diary = site.posts | where: "section", "diary" %}{% for p in diary %}{% if p.url == hero.url %}{% continue %}{% endif %}{% if n == 6 %}{% break %}{% endif %}{% assign n = n | plus: 1 %}{% include entry.html post=p %}{% endfor %}</ul>
+  <p class="more"><a href="/30diary/">일기 모두 보기</a></p>
+</section>
+{% include comments.html title="방명록" %}
