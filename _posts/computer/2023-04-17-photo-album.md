@@ -5,6 +5,7 @@ project: true
 photo: "https://user-images.githubusercontent.com/48585035/232506426-f05d8ce8-69e4-4dea-bb75-531bd9a4ccca.jpeg"
 photo_alt: "날짜, 시각, 날씨와 사진이 떠 있는 라즈베리파이 화면"
 summary: "매직미러 프로그램으로 NAS의 가족사진을 띄우는 포토앨범"
+photo_focus: "50% 45%"
 ---
 
 **집에 게임기로 쓰려고 빼두었던 라즈베이파이 3A로 만든 매직미러 프로젝트.    

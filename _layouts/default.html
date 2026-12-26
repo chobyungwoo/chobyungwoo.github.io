@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-sky="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,10 +17,15 @@
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+<script>
+(function(d){d.classList.add('js');var s;try{s=localStorage.getItem('sky')}catch(e){}
+var h=new Date().getHours();d.dataset.sky=s==='day'||s==='night'?s:(h>=19||h<6?'night':'day')})(document.documentElement)
+</script>
+<script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body{% if page.url == "/" %} class="home"{% endif %}>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
   <a class="brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
@@ -29,13 +34,18 @@
     {%- for s in site.sections %}{% assign n = site.posts | where: "section", s.key | size %}{% if n > 0 %}
     <a href="{{ s.url }}"{% if page.section == s.key %} aria-current="page"{% endif %}>{{ s.name }}</a>
     {%- endif %}{% endfor %}
+    <button class="sky-switch" type="button" aria-label="밤하늘로 바꾸기" hidden>
+      <svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg>
+    </button>
   </nav>
 </header>
 <main id="main">
 {{ content }}
 </main>
-<footer class="syrup">
-  <p>Cho Byungwoo</p>
+<footer class="foot">
+  <p class="who">Cho Byungwoo</p>
+  <p class="skills">Linux, AWS, Python, Java, R, JavaScript, HTML5, Oracle, MySQL, SQL Server, Arduino를 다룹니다. <a href="/01aboutme/">소개 보기</a></p>
   <p class="links"><a href="https://www.instagram.com/byungwoo.cho/">Instagram</a> <a href="https://youtube.com/chobyungwoo">YouTube</a> <a href="https://www.facebook.com/chobyungwoo.cbw">Facebook</a> <a href="https://github.com/chobyungwoo">GitHub</a> <a href="/feed.xml">RSS</a></p>
 </footer>
 </body>

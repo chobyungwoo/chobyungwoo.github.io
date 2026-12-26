@@ -3,6 +3,9 @@ title: "점심 도서관 옥상카페"
 permalink: /30diary/9_230502.html
 photo: "https://user-images.githubusercontent.com/48585035/235604917-81cf6333-5179-477c-8b9e-6bf45ab27f3f.jpeg"
 photo_alt: "도서관 옥상에서 도시를 배경으로 들고 있는 파란 음료"
+photo_focus: "82% 0"
+wide: "https://user-images.githubusercontent.com/48585035/235604893-427daab1-a1c2-4e21-9c55-964913b16bcc.jpeg"
+wide_alt: "옥상에서 내려다본 도시 파노라마"
 ---
 
 예전엔 없었던것 같은데, 점심시간에 도서관 옥상 카페에 올라    

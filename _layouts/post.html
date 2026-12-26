@@ -1,8 +1,9 @@
 ---
 layout: default
 ---
+<div class="progress" aria-hidden="true"></div>
 <article>
-  <header class="head"><h1>{{ page.title | escape }}</h1><p>{% include date.html date=page.date %}</p></header>
+  <header class="head"><h1 style="view-transition-name:t-{{ page.slug }}">{{ page.title | escape }}</h1><p>{% include date.html date=page.date %}</p></header>
   <div class="prose">{{ content }}</div>
 </article>
 {% assign list = site.posts | where: "section", page.section %}

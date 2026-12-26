@@ -1,11 +1,8 @@
-{%- assign p = include.post -%}
+{%- assign p = include.post -%}{%- assign cut = include.len | default: 80 -%}
 <li class="entry{% if p.photo %} has-photo{% endif %}">
   <a href="{{ p.url }}">
-    {% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.photo_alt | escape }}" loading="lazy">{% endif %}
-    <span class="words">
-      <strong>{{ p.title | escape }}</strong>
-      {% include date.html date=p.date %}
-      <span class="sum">{{ p.summary | default: p.excerpt | strip_html | normalize_whitespace | truncate: 80 }}</span>
-    </span>
+    {% if p.photo %}<span class="frame"><img src="{{ p.photo }}" alt="{{ p.photo_alt | escape }}" loading="lazy" style="object-position:{{ p.photo_focus | default: '50% 50%' }}"></span>{% endif %}
+    <strong style="view-transition-name:t-{{ p.slug }}">{{ p.title | escape }}</strong>
+    <span class="sum">{% include date.html date=p.date %} {{ p.summary | default: p.excerpt | strip_html | normalize_whitespace | truncate: cut }}</span>
   </a>
 </li>
