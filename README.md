@@ -1,4 +1,4 @@
-# Beautiful Universe
+# 아름다운 우주
 
 https://chobyungwoo.github.io 의 소스입니다. `develop` 브랜치에 올리면 GitHub Pages가 자동으로 반영합니다.
 
