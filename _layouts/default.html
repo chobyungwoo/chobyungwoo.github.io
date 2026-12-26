@@ -23,7 +23,7 @@
 (function(d){d.classList.add('js');var s;try{s=localStorage.getItem('sky')}catch(e){}
 var h=new Date().getHours();d.dataset.sky=s==='day'||s==='night'?s:(h>=19||h<6?'night':'day')})(document.documentElement)
 </script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </head>
 <body{% if page.url == "/" %} class="home"{% endif %}>
 <a class="skip" href="#main">본문으로 건너뛰기</a>

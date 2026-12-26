@@ -40,6 +40,13 @@
     u.setAttribute('issue-term', 'url');
     u.setAttribute('theme', theme());
     box.appendChild(u);
+    /* 댓글창은 늦게 열리므로, 준비됐다는 신호를 받으면 지금 하늘에 다시 맞춥니다 */
+    var shown = u.getAttribute('theme');
+    addEventListener('message', function (e) {
+      if (e.origin !== 'https://utteranc.es' || shown === theme()) return;
+      shown = theme();
+      e.source.postMessage({ type: 'set-theme', theme: shown }, e.origin);
+    });
   }
 
   /* 낮하늘과 밤하늘 */
