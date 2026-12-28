@@ -12,21 +12,15 @@ plugins:
 
 # 글이 하나라도 있는 메뉴만 화면에 나타납니다.
 sections:
-  - { key: computer, name: "컴퓨터", url: /40computer/ }
   - { key: diary, name: "일기", url: /30diary/ }
-  - { key: guitar, name: "기타", url: /50guitar/ }
-  - { key: family, name: "가족", url: /02family/ }
+  - { key: project, name: "프로젝트", url: /project/ }
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
-  - scope: { path: "_posts/computer", type: posts }
-    values: { section: computer, permalink: "/40computer/:year-:month-:day-:slug.html" }
+  - scope: { path: "_posts/project", type: posts }
+    values: { section: project, permalink: "/project/:year-:month-:day-:slug.html" }
   - scope: { path: "_posts/diary", type: posts }
     values: { section: diary, permalink: "/30diary/:year-:month-:day-:slug.html" }
-  - scope: { path: "_posts/guitar", type: posts }
-    values: { section: guitar, permalink: "/50guitar/:year-:month-:day-:slug.html" }
-  - scope: { path: "_posts/family", type: posts }
-    values: { section: family, permalink: "/02family/:year-:month-:day-:slug.html" }
 
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]

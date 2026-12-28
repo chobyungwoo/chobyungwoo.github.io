@@ -37,10 +37,11 @@ layout: default
 </section>
 
 <section class="made">
-  <h2>만든 것</h2>
+  <h2>프로젝트</h2>
   <ul class="works">
   {% assign works = site.posts | where: "project", true %}{% for p in works %}{% include entry.html post=p %}
   {% endfor %}
   </ul>
+  <p class="more"><a href="/project/">프로젝트 모두 보기</a></p>
 </section>
-{% include comments.html title="방명록" %}
+
