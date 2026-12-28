@@ -1,25 +1,23 @@
 ---
 layout: page
-title: "소개"
-lead: "Cho Byungwoo (CBW)"
+title: "아름이와 우주네 집"
+summary: "아내와 아름이, 우주까지 넷이 함께 사는 조병우의 소개글"
 ---
 
-## 다루는 기술
+안녕하세요, 조병우입니다.  
+아내와 아름이, 우주까지 넷이 함께 삽니다.
 
-시스템
-: Linux, Amazon AWS
+블로그 이름 '아름다운 우주'는 두 아이의 이름에서 왔습니다.  
+아름이의 '아름', 그리고 우주.  
+붙여 놓고 보니 이만한 이름이 없더라구요.
 
-언어
-: Python, Java, R, JavaScript, HTML5
+첫째 아름이는 잘 웃습니다.  
+출근길에 뽀뽀를 해주고는 배꼽인사를 꾸벅 하던 아이인데, 어느새 동생을 챙기는 누나가 되었습니다.
 
-데이터베이스
-: Oracle, MySQL, Microsoft SQL Server
+둘째 우주는 잘 먹고 잘 뛰어놉니다.  
+누나가 하는 건 뭐든 같이 해야 합니다(!)
 
-하드웨어
-: Arduino
+우리 집은 사진을 참 많이 찍습니다. 지난날들을 잊지 않으려 여기에 적어두려 합니다.  
+대단한 이야기는 없지만 나중에 우리 아이들이 읽고 즐거워하면 좋겠습니다.
 
-## 다른 곳에서 만나기
-
-- 홈페이지: [chobyungwoo.cloud](https://chobyungwoo.cloud)
-- Instagram: [byungwoo.cho](https://www.instagram.com/byungwoo.cho/)
-- YouTube: [chobyungwoo](https://youtube.com/chobyungwoo)
+천천히 둘러보다 가세요.
