@@ -99,7 +99,7 @@ main>.prose:last-child{padding-bottom:var(--gap)}
 .talk h2{font-size:1.7rem}
 .utterances{margin-inline:0!important}
 .foot{border-top:1px solid var(--line);padding:clamp(2.5rem,6vw,5rem) var(--pad);display:grid;gap:1rem 6%}
-.foot p{margin:0}.foot .who{font-size:1.75rem;line-height:1.4}.foot .skills{color:var(--soft)}
+.foot p{margin:0}.foot .who{font-size:1.75rem;line-height:1.4}.foot .home-link p{color:var(--soft)}.foot .home-link a{font-size:clamp(1.35rem,1.2rem + .6vw,1.75rem);line-height:1.4;letter-spacing:-.02em}
 .foot .links{display:flex;flex-wrap:wrap;gap:0 1.5rem}.foot a{display:inline-block;padding:.45rem 0}
 .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(6 17 42/.94)}
 .viewer::backdrop{background:none}
